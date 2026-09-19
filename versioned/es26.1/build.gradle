@@ -24,4 +24,5 @@ dependencies {
 tasks.withType(ProcessResources).configureEach {
     project.ext['moduleId'] = 'mc26_1'
     project.ext['moduleName'] = '26.1 module'
+    project.ext['moduleMixins'] = [ 'extrasounds.mixins.mc26_1.json' ]
 }

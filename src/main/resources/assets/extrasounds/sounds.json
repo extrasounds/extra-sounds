@@ -517,6 +517,16 @@
       }
     ]
   },
+  "item.category.cushion": {
+    "sounds": [
+      {
+        "name": "minecraft:block.wool.place",
+        "pitch": 1.6,
+        "type": "event",
+        "volume": 0.65
+      }
+    ]
+  },
   "action.bow": {
     "sounds": [
       {
@@ -1860,6 +1870,17 @@
         "pitch": 2,
         "type": "event",
         "volume": 1
+      }
+    ]
+  },
+  "item.pickup.minecraft.ice_ball": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "minecraft:entity.ice_ball.break",
+        "pitch": 2,
+        "type": "event",
+        "volume": 0.5
       }
     ]
   },

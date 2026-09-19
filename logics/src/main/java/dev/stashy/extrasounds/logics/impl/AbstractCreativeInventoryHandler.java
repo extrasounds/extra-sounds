@@ -15,12 +15,17 @@ public abstract class AbstractCreativeInventoryHandler {
 
     protected abstract InventoryTabType getTabType();
 
-    protected abstract boolean isCreativeInventorySlot(Slot slot);
+    protected abstract @Nullable Slot getActiveSlot();
 
-    protected abstract Slot getDeleteItemSlot();
+    public abstract void setActiveSlot(@Nullable Object slot);
 
-    public void onClick(Player player, @Nullable Slot slot, int slotId, int button, SlotActionType actionType, ItemStack cursor) {
-        final boolean bCreativeSlot = slot != null && this.isCreativeInventorySlot(slot);
+    protected abstract @Nullable Slot getDeleteItemSlot();
+
+    protected abstract boolean isCreativeSlot();
+
+    public void onClick(Player player, int slotId, int button, SlotActionType actionType, ItemStack cursor) {
+        final Slot slot = this.getActiveSlot();
+        final boolean bCreativeSlot = slot != null && this.isCreativeSlot();
         final boolean bMatchDeleteSlot = slot != null && slot == this.getDeleteItemSlot();
         final InventoryClickState state = new InventoryClickState(slot, slotId, cursor, actionType, button, this.getTabType());
         final boolean bOnCreativeTab = state.isOnCreativeTab();
@@ -32,7 +37,7 @@ public abstract class AbstractCreativeInventoryHandler {
         // <editor-fold desc="Exception Procedures on Creative Inventory Screen">
 
         if (actionType == SlotActionType.THROW) {
-            // When CreativeInventory is opened, can drop items from any slots while holding an item on cursor.
+            // When CreativeInventory is opened, items can be dropped from any slots even if an item being held on cursor.
             final ItemStack slotStack = state.getSlotStack();
             if (button == 0) {
                 slotStack.setCount(1);

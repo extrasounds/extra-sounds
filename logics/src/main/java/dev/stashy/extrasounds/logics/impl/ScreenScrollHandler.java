@@ -8,6 +8,8 @@ import dev.stashy.extrasounds.sounds.Sounds;
  * Helper class for managing {@link net.minecraft.client.gui.screens.Screen} and its inherited class.
  */
 public final class ScreenScrollHandler {
+    public static final int SCROLL_THRESHOLD = 16;
+
     /**
      * Latest scroll time in milliseconds.
      */
