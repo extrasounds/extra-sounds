@@ -1,12 +1,11 @@
-package dev.stashy.extrasounds.logics.mixin.screens;
+package dev.stashy.extrasounds.mc26_4.mixin.screens;
 
-import dev.stashy.extrasounds.logics.ExtraSounds;
 import dev.stashy.extrasounds.logics.impl.AbstractCreativeInventoryHandler;
 import dev.stashy.extrasounds.logics.impl.ScreenScrollHandler;
 import dev.stashy.extrasounds.logics.impl.state.InventoryTabType;
 import dev.stashy.extrasounds.logics.impl.state.SlotActionType;
 import dev.stashy.extrasounds.logics.mixin.access.ItemPickerMenuAccessor;
-import dev.stashy.extrasounds.sounds.SoundType;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.network.chat.Component;
@@ -39,6 +38,8 @@ public abstract class CreativeModeInventoryScreenMixin extends AbstractContainer
     private CreativeModeTab currentTab = selectedTab;
     @Unique
     private final AbstractCreativeInventoryHandler inventoryHandler = new AbstractCreativeInventoryHandler() {
+        private SlotWidget activeSlot;
+
         @Override
         protected InventoryTabType getTabType() {
             if (selectedTab.getType() == TYPE_INVENTORY) {
@@ -49,13 +50,27 @@ public abstract class CreativeModeInventoryScreenMixin extends AbstractContainer
         }
 
         @Override
-        protected boolean isCreativeInventorySlot(Slot slot) {
-            return CreativeModeInventoryScreenMixin.this.isCreativeSlot(slot);
+        protected @Nullable Slot getActiveSlot() {
+            return (this.activeSlot != null) ? this.activeSlot.slot() : null;
+        }
+
+        @Override
+        public void setActiveSlot(@Nullable Object slot) {
+            if (slot instanceof SlotWidget widget) {
+                this.activeSlot = widget;
+            } else {
+                this.activeSlot = null;
+            }
         }
 
         @Override
         protected Slot getDeleteItemSlot() {
             return CreativeModeInventoryScreenMixin.this.destroyItemSlot;
+        }
+
+        @Override
+        protected boolean isCreativeSlot() {
+            return CreativeModeInventoryScreenMixin.this.isCreativeSlot(this.activeSlot);
         }
     };
 
@@ -68,14 +83,14 @@ public abstract class CreativeModeInventoryScreenMixin extends AbstractContainer
     private float scrollOffs;
 
     @Shadow
-    abstract boolean isCreativeSlot(@Nullable Slot slot);
+    protected abstract boolean isCreativeSlot(SlotWidget slotWidget);
 
     public CreativeModeInventoryScreenMixin(CreativeModeInventoryScreen.ItemPickerMenu screenHandler, Inventory playerInventory, Component text) {
         super(screenHandler, playerInventory, text);
     }
 
     @Inject(method = "slotClicked", at = @At("HEAD"))
-    private void extrasounds$creativeInventoryClickEvent(@Nullable Slot slot, int slotId, int button, ContainerInput input, CallbackInfo ci) {
+    private void extrasounds$creativeInventoryClickEvent(@Nullable SlotWidget slotWidget, int slotId, int button, ContainerInput input, CallbackInfo ci) {
         if (this.minecraft == null || this.minecraft.player == null) {
             return;
         }
@@ -90,13 +105,13 @@ public abstract class CreativeModeInventoryScreenMixin extends AbstractContainer
             case QUICK_CRAFT -> SlotActionType.QUICK_CRAFT;
         };
 
-        this.inventoryHandler.onClick(this.minecraft.player, slot, slotId, button, actionType, this.menu.getCarried());
+        this.inventoryHandler.setActiveSlot(slotWidget);
+        this.inventoryHandler.onClick(this.minecraft.player, slotId, button, actionType, this.menu.getCarried());
     }
 
-    @Inject(method = "selectTab", at = @At("HEAD"))
+    @Inject(method = "showTab", at = @At("HEAD"))
     private void extrasounds$tabChange(CreativeModeTab group, CallbackInfo ci) {
         if (this.currentTab != group) {
-            ExtraSounds.MANAGER.playSoundUI(group.getIconItem(), SoundType.DEFAULT);
             this.screenScrollHandler.resetScrollPos();
             this.currentTab = group;
         }

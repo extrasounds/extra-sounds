@@ -1,9 +1,10 @@
-package dev.stashy.extrasounds.logics.mixin.screens;
+package dev.stashy.extrasounds.mc26_4.mixin.screens;
 
 import com.llamalad7.mixinextras.sugar.Local;
 import dev.stashy.extrasounds.logics.ExtraSounds;
 import dev.stashy.extrasounds.sounds.SoundType;
 import dev.stashy.extrasounds.sounds.Sounds;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.world.inventory.Slot;
 import org.spongepowered.asm.mixin.Final;
@@ -23,9 +24,9 @@ public abstract class AbstractContainerScreenMixin {
     @Shadow
     protected @Final Set<Slot> quickCraftSlots;
 
-    @Inject(method = "mouseDragged(Lnet/minecraft/client/input/MouseButtonEvent;DD)Z", at = @At(value = "INVOKE", target = "Ljava/util/Set;add(Ljava/lang/Object;)Z"))
-    private void extrasounds$quickCraftSound(CallbackInfoReturnable<Boolean> cir, @Local Slot slot) {
-        if (!quickCraftSlots.contains(slot) && !quickCraftSlots.isEmpty()) {
+    @Inject(method = "mouseDragged(Lnet/minecraft/client/input/MouseButtonEvent;DD)Z", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;recalculateQuickCraftRemaining()V", shift = At.Shift.AFTER))
+    private void extrasounds$quickCraftSound(CallbackInfoReturnable<Boolean> cir, @Local SlotWidget slotWidget) {
+        if (slotWidget != null && !quickCraftSlots.contains(slotWidget.slot()) && quickCraftSlots.size() > 1) {
             ExtraSounds.MANAGER.playSoundUI(Sounds.ITEM_DRAG, SoundType.PLACE);
         }
     }

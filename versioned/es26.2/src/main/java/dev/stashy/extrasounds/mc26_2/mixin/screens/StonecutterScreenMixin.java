@@ -1,7 +1,7 @@
-package dev.stashy.extrasounds.logics.mixin.screens;
+package dev.stashy.extrasounds.mc26_2.mixin.screens;
 
 import dev.stashy.extrasounds.logics.impl.ScreenScrollHandler;
-import net.minecraft.client.gui.screens.inventory.LoomScreen;
+import net.minecraft.client.gui.screens.inventory.StonecutterScreen;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -12,28 +12,28 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
- * For Loom screen scroll sound.
+ * For Stone cutter screen scroll sound.
  */
-@Mixin(LoomScreen.class)
-public abstract class LoomScreenMixin {
+@Mixin(StonecutterScreen.class)
+public abstract class StonecutterScreenMixin {
     @Unique
-    private static final String FIELD_ID_TOP_ROW = "Lnet/minecraft/client/gui/screens/inventory/LoomScreen;startRow:I";
+    private static final String FIELD_ID_SCROLL_OFFSET = "Lnet/minecraft/client/gui/screens/inventory/StonecutterScreen;startIndex:I";
 
     @Unique
     private final ScreenScrollHandler soundHandler = new ScreenScrollHandler();
 
     @Shadow
-    private int startRow;
+    private int startIndex;
 
     @Inject(
             method = "containerChanged",
             at = @At(
                     value = "FIELD",
-                    target = FIELD_ID_TOP_ROW,
+                    target = FIELD_ID_SCROLL_OFFSET,
                     opcode = Opcodes.PUTFIELD
             )
     )
-    private void extrasounds$loomScreenReset(CallbackInfo ci) {
+    private void extrasounds$stonecutterScreenReset(CallbackInfo ci) {
         this.soundHandler.resetScrollPos();
     }
 
@@ -41,12 +41,12 @@ public abstract class LoomScreenMixin {
             method = {"mouseScrolled", "mouseDragged"},
             at = @At(
                     value = "FIELD",
-                    target = FIELD_ID_TOP_ROW,
+                    target = FIELD_ID_SCROLL_OFFSET,
                     opcode = Opcodes.PUTFIELD,
                     shift = At.Shift.AFTER
             )
     )
-    private void extrasounds$loomScreenScroll(CallbackInfoReturnable<Boolean> cir) {
-        this.soundHandler.onScroll(this.startRow);
+    private void extrasounds$stonecuttorScreenScroll(CallbackInfoReturnable<Boolean> cir) {
+        this.soundHandler.onScroll(this.startIndex);
     }
 }

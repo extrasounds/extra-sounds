@@ -1,4 +1,4 @@
-package dev.stashy.extrasounds.logics.mixin.screens;
+package dev.stashy.extrasounds.mc26_2.mixin.screens;
 
 import dev.stashy.extrasounds.logics.impl.ScreenScrollHandler;
 import net.minecraft.client.gui.screens.inventory.MerchantScreen;
@@ -23,7 +23,7 @@ public abstract class MerchantScreenMixin {
     private final ScreenScrollHandler soundHandler = new ScreenScrollHandler();
 
     @Shadow
-    int scrollOff;
+    private int scrollOff;
 
     @Inject(method = "init", at = @At("HEAD"))
     private void extrasounds$merchantScreenInit(CallbackInfo ci) {

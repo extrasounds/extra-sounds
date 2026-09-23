@@ -6,9 +6,19 @@
   "compatibilityLevel": "JAVA_25",
   "client": [
     "hotbar.LocalPlayerMixin",
-    "screens.GuiMixin"
+    "screens.AbstractContainerScreenMixin",
+    "screens.CreativeModeInventoryScreenMixin",
+    "screens.GuiMixin",
+    "screens.LoomScreenMixin",
+    "screens.MerchantScreenMixin",
+    "screens.StonecutterScreenMixin",
+    "typing.AbstractSignEditScreenMixin",
+    "typing.TextFieldHelperMixin"
   ],
   "injectors": {
     "defaultRequire": 1
-  }
+  },
+  "mixins": [
+    "access.SolidBucketItemAccessor"
+  ]
 }

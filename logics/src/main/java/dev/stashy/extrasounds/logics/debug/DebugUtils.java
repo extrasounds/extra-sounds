@@ -13,7 +13,6 @@ import java.util.stream.Collectors;
 public class DebugUtils {
     public static final String DEBUG_VAR = "extrasounds.debug";
     public static final String DEBUG_PATH_VAR = "extrasounds.debug.path";
-    public static final String NO_CACHE_VAR = "extrasounds.nocache";
     private static final String JVM_ARG_SEARCH_UNDEF_SND = "extrasounds.searchundef";
     private static final String JVM_ARG_CHECK_PLAYABLE = "extrasounds.checkplayable";
 
@@ -21,14 +20,10 @@ public class DebugUtils {
             && System.getProperty(DEBUG_VAR).equals("true");
     public static final String DEBUG_PATH = System.getProperties().containsKey(DEBUG_PATH_VAR)
             ? System.getProperty(DEBUG_PATH_VAR) : "debug/";
-    public static final boolean NO_CACHE = System.getProperties().containsKey(NO_CACHE_VAR)
-            && System.getProperties().get(NO_CACHE_VAR).equals("true");
     /**
      * For debugging.<br>
      * When run with the JVM argument {@link DebugUtils#JVM_ARG_SEARCH_UNDEF_SND}, the log shows a SoundEntry that plays
      * the default {@link dev.stashy.extrasounds.sounds.Sounds#ITEM_PICK}.<br>
-     * To ensure that the debugging statements are executed, it is recommended that you also run with the
-     * {@link DebugUtils#NO_CACHE_VAR} JVM argument.
      */
     public static final boolean SEARCH_UNDEF_SOUND = System.getProperties().containsKey(JVM_ARG_SEARCH_UNDEF_SND)
             && System.getProperties().get(JVM_ARG_SEARCH_UNDEF_SND).equals("true");
