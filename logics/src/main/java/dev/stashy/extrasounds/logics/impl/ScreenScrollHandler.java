@@ -29,7 +29,7 @@ public final class ScreenScrollHandler {
      * Resets scroll states.
      */
     public void resetScrollPos() {
-        this.lastScrollTime = 0;
+        this.lastScrollTime = System.currentTimeMillis();
         this.lastScrollPosX = 0;
         this.lastScrollPosY = 0;
     }

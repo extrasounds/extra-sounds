@@ -20,7 +20,7 @@ public abstract class AbstractCreativeInventoryHandler {
     protected abstract Slot getDeleteItemSlot();
 
     public void onClick(Player player, @Nullable Slot slot, int slotId, int button, SlotActionType actionType, ItemStack cursor) {
-        final boolean bOnHotbar = slot != null && !this.isCreativeInventorySlot(slot);
+        final boolean bCreativeSlot = slot != null && this.isCreativeInventorySlot(slot);
         final boolean bMatchDeleteSlot = slot != null && slot == this.getDeleteItemSlot();
         final InventoryClickState state = new InventoryClickState(slot, slotId, cursor, actionType, button, this.getTabType());
         final boolean bOnCreativeTab = state.isOnCreativeTab();
@@ -36,7 +36,7 @@ public abstract class AbstractCreativeInventoryHandler {
             final ItemStack slotStack = state.getSlotStack();
             if (button == 0) {
                 slotStack.setCount(1);
-            } else if (button == 1) {
+            } else if (button == 1 && bCreativeSlot) {
                 // With holding the Ctrl key; (slotActionType == THROW && button == 1)
                 slotStack.setCount(slotStack.getMaxStackSize());
             }
@@ -46,7 +46,7 @@ public abstract class AbstractCreativeInventoryHandler {
 
         if (actionType == SlotActionType.QUICK_MOVE) {
             // With holding the Shift key; (slotActionType == QUICK_MOVE)
-            if (bOnCreativeTab && bOnHotbar && slot.hasItem()) {
+            if (bOnCreativeTab && !bCreativeSlot && !state.getSlotStack().isEmpty()) {
                 // Quick move from Hotbar to Creative slots; stack will be deleted.
                 ExtraSounds.MANAGER.playSoundUI(Sounds.ITEM_DELETE_PARTIAL, SoundType.DEFAULT);
                 return;
@@ -71,7 +71,7 @@ public abstract class AbstractCreativeInventoryHandler {
                 return;
             }
 
-            if (bOnCreativeTab && !bOnHotbar) {
+            if (bOnCreativeTab && bCreativeSlot) {
                 if (ExtraSounds.MAIN.canItemsCombine(state.getSlotStack(), state.cursorStack) && !state.isRMB) {
                     // Left Mouse Clicked on the same slot in CreativeInventory tab except Hotbar.
                     ExtraSounds.MANAGER.playSoundUI(state.cursorStack, SoundType.DEFAULT);
