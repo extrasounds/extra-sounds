@@ -218,7 +218,7 @@ public final class SoundManager {
         if (volume == 0 || this.isMuted(category)) {
             // skip reflection when volume is zero.
             if (DebugUtils.DEBUG) {
-                this.logZeroVolume(snd);
+                LOGGER.warn("Sound '{}' was suppressed: zero volume.", snd.getId());
             }
             return;
         }
@@ -245,10 +245,6 @@ public final class SoundManager {
         return ExtraSounds.MAIN.getSoundVolume(category) == 0;
     }
 
-    private void logZeroVolume(VersionedSoundEventWrapper snd) {
-        LOGGER.warn("Sound suppressed due to zero volume, was '{}'.", snd.getId());
-    }
-
     private void playSound(SoundInstance instance) {
         try {
             long now = System.currentTimeMillis();
@@ -260,7 +256,7 @@ public final class SoundManager {
                 }
             } else {
                 if (DebugUtils.DEBUG) {
-                    LOGGER.warn("Sound suppressed due to the fast interval between method calls, was '{}'.", instance.getId());
+                    LOGGER.warn("Sound '{}' was suppressed: fast interval between method calls.", instance.getId());
                 }
             }
         } catch (Exception e) {
@@ -314,8 +310,7 @@ public final class SoundManager {
     }
 
     private void logMissingSoundId(Identifier id) {
-        if (!this.missingSoundId.contains(id)) {
-            this.missingSoundId.add(id);
+        if (this.missingSoundId.add(id)) {
             LOGGER.error("Sound '{}' cannot be found in packs.", id);
         }
     }
