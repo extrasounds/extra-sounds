@@ -1,6 +1,7 @@
 package dev.stashy.extrasounds.logics.impl.state;
 
 import dev.stashy.extrasounds.logics.ExtraSounds;
+import dev.stashy.extrasounds.logics.impl.LockableSlotConnector;
 import dev.stashy.extrasounds.logics.runtime.VersionedSlotWrapper;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
@@ -144,5 +145,10 @@ public final class InventoryClickState {
                 this.actionType,
                 this.button
         );
+    }
+
+    public boolean isCreativeSlot() {
+        final Object slot = this.slot.getInstance();
+        return slot instanceof LockableSlotConnector && ((LockableSlotConnector) slot).extrasounds$isCreativeSlot();
     }
 }

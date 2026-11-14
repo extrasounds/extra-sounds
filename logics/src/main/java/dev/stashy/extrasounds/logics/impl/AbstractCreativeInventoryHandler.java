@@ -75,7 +75,7 @@ public abstract class AbstractCreativeInventoryHandler {
                     // Left Mouse Clicked on the same slot in CreativeInventory tab except Hotbar.
                     ExtraSounds.MANAGER.playSound2D(state.cursorStack, SoundType.GRAB);
                     return;
-                } else if (slotId >= 0) {
+                } else if (slotId >= 0 && actionType != SlotActionTypeImpl.CLONE) {
                     // Clicking on another slot will delete or decrement the cursor stack.
                     ExtraSounds.MANAGER.playSound2D(Sounds.ITEM_DELETE_PARTIAL, SoundType.GRAB);
                     return;
