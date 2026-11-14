@@ -16,6 +16,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import java.util.List;
+
 /**
  * For Inventory screen sounds.
  */
@@ -31,7 +33,8 @@ public abstract class ClientPlayerInteractionManagerMixin {
             return;
         }
 
-        Slot slot = (slotIndex >= 0) ? container.slotList.get(slotIndex) : null;
+        List<Slot> slots = container.slotList;
+        Slot slot = (slotIndex >= 0 && slotIndex < slots.size()) ? slots.get(slotIndex) : null;
         SlotActionTypeImpl wrapped = SlotActionTypeImpl.Wrapper.INSTANCE.wrap(actionType);
         ExtraSounds.MANAGER.handleInventorySlot(player, new InventoryClickState(VersionedSlotWrapper.newInstance(slot), slotIndex, player.inventory.getCursorStack(), wrapped, button, InventoryTabType.SURVIVAL));
     }
