@@ -39,7 +39,7 @@ public abstract class AdvancementsScreenMixin {
         final boolean result = original.call(instance, screenX, screenY, mouseX, mouseY);
         if (result && currentTab != tab && tab instanceof AdvancementTabAccessor) {
             AdvancementTabAccessor accessor = (AdvancementTabAccessor) tab;
-            ExtraSounds.MANAGER.playSound2D(accessor.getIcon().getItem().getStackForRender(), SoundType.DEFAULT);
+            ExtraSounds.MANAGER.playSoundUI(accessor.getIcon().getItem().getStackForRender(), SoundType.DEFAULT);
         }
         return result;
     }

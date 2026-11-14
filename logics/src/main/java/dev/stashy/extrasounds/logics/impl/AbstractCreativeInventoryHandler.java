@@ -47,12 +47,12 @@ public abstract class AbstractCreativeInventoryHandler {
             // With holding the Shift key; (slotActionType == QUICK_MOVE)
             if (bOnCreativeTab && bOnHotbar && slot.hasStack()) {
                 // Quick move from Hotbar to Creative slots; stack will be deleted.
-                ExtraSounds.MANAGER.playSound2D(Sounds.ITEM_DELETE_PARTIAL, SoundType.GRAB);
+                ExtraSounds.MANAGER.playSoundUI(Sounds.ITEM_DELETE_PARTIAL, SoundType.GRAB);
                 return;
             }
             if (bMatchDeleteSlot) {
                 // Shift + Click on deleteItemSlot; clearing Inventory.
-                ExtraSounds.MANAGER.playSound2D(Sounds.ITEM_DELETE_ALL, SoundType.GRAB);
+                ExtraSounds.MANAGER.playSoundUI(Sounds.ITEM_DELETE_ALL, SoundType.GRAB);
                 return;
             }
         }
@@ -60,7 +60,7 @@ public abstract class AbstractCreativeInventoryHandler {
         if (!state.cursorStack.isEmpty()) {
             if (bMatchDeleteSlot) {
                 // Clicked deleteItemSlot.
-                ExtraSounds.MANAGER.playSound2D(Sounds.ITEM_DELETE_PARTIAL, SoundType.GRAB);
+                ExtraSounds.MANAGER.playSoundUI(Sounds.ITEM_DELETE_PARTIAL, SoundType.GRAB);
                 return;
             }
 
@@ -73,11 +73,11 @@ public abstract class AbstractCreativeInventoryHandler {
             if (bOnCreativeTab && !bOnHotbar) {
                 if (ExtraSounds.MAIN.canItemsCombine(state.getSlotStack(), state.cursorStack) && !state.isRMB) {
                     // Left Mouse Clicked on the same slot in CreativeInventory tab except Hotbar.
-                    ExtraSounds.MANAGER.playSound2D(state.cursorStack, SoundType.GRAB);
+                    ExtraSounds.MANAGER.playSoundUI(state.cursorStack, SoundType.GRAB);
                     return;
                 } else if (slotId >= 0 && actionType != SlotActionTypeImpl.CLONE) {
                     // Clicking on another slot will delete or decrement the cursor stack.
-                    ExtraSounds.MANAGER.playSound2D(Sounds.ITEM_DELETE_PARTIAL, SoundType.GRAB);
+                    ExtraSounds.MANAGER.playSoundUI(Sounds.ITEM_DELETE_PARTIAL, SoundType.GRAB);
                     return;
                 }
             }

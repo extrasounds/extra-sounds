@@ -62,7 +62,7 @@ public final class EntitySoundHandler {
             return;
         }
 
-        ExtraSounds.MANAGER.playSound2D(sound, SoundType.EFFECTS);
+        ExtraSounds.MANAGER.playSoundUI(sound, SoundType.EFFECTS);
     }
 
     public void onDeath(Entity entity, BlockPos blockPos) {
@@ -76,6 +76,6 @@ public final class EntitySoundHandler {
             return;
         }
 
-        ExtraSounds.MANAGER.playSound2D(ExtraSounds.MANAGER.getSoundByStack(itemStack, SoundType.GRAB), SoundType.ENTITY);
+        ExtraSounds.MANAGER.playSoundUI(ExtraSounds.MANAGER.getSoundByStack(itemStack, SoundType.GRAB), SoundType.ENTITY);
     }
 }

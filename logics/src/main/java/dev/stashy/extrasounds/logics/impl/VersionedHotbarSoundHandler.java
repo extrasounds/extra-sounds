@@ -31,9 +31,9 @@ public abstract class VersionedHotbarSoundHandler {
 
     public void onSwap(ItemStack mainHand, ItemStack offHand) {
         if (!offHand.isEmpty()) {
-            ExtraSounds.MANAGER.playSound2D(offHand.copy(), SoundType.HOTBAR);
+            ExtraSounds.MANAGER.playSoundUI(offHand.copy(), SoundType.HOTBAR);
         } else if (!mainHand.isEmpty()) {
-            ExtraSounds.MANAGER.playSound2D(mainHand.copy(), SoundType.HOTBAR);
+            ExtraSounds.MANAGER.playSoundUI(mainHand.copy(), SoundType.HOTBAR);
         }
     }
 
@@ -57,7 +57,7 @@ public abstract class VersionedHotbarSoundHandler {
     }
 
     public void spectatorHotbar() {
-        ExtraSounds.MANAGER.playSound2D(Sounds.HOTBAR_SCROLL, SoundType.HOTBAR);
+        ExtraSounds.MANAGER.playSoundUI(Sounds.HOTBAR_SCROLL, SoundType.HOTBAR);
     }
 
     public void doItemPick(Item item) {
@@ -77,7 +77,7 @@ public abstract class VersionedHotbarSoundHandler {
 
         final Item item = this.popPickingItem();
         if (!(player.getMainHandStack().getItem() == item) && item != Items.AIR) {
-            ExtraSounds.MANAGER.playSound2D(item.getStackForRender(), SoundType.HOTBAR);
+            ExtraSounds.MANAGER.playSoundUI(item.getStackForRender(), SoundType.HOTBAR);
         }
     }
 

@@ -34,7 +34,7 @@ public abstract class HandledScreenMixin {
     )
     private void extrasounds$quickCraftSound(CallbackInfoReturnable<Boolean> cir, @Local Slot slot) {
         if (!cursorDragSlots.contains(slot) && !cursorDragSlots.isEmpty()) {
-            ExtraSounds.MANAGER.playSound2D(Sounds.ITEM_DRAG, SoundType.PLACE);
+            ExtraSounds.MANAGER.playSoundUI(Sounds.ITEM_DRAG, SoundType.PLACE);
         }
     }
 }
