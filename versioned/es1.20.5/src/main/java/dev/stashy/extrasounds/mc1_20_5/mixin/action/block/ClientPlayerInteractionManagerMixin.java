@@ -85,6 +85,11 @@ public abstract class ClientPlayerInteractionManagerMixin {
         protected boolean shouldSoundArmorStandPreferred(ItemStack currentStack, ItemStack preferred) {
             return ItemStack.areItemsAndComponentsEqual(currentStack, preferred);
         }
+
+        @Override
+        protected boolean isCandleCakeBlocks(VersionedBlockStateWrapper blockState) {
+            return blockState.getBlockImpl().getRegistryEntry().isIn(BlockTags.CANDLE_CAKES);
+        }
     };
 
     @Shadow
@@ -99,7 +104,7 @@ public abstract class ClientPlayerInteractionManagerMixin {
 
         final BlockPos blockPos = hitResult.getBlockPos();
         final VersionedBlockStateWrapper blockState = Objects.requireNonNull(VersionedBlockStateWrapper.newInstance(world.getBlockState(blockPos)));
-        this.soundHandler.setInteractionState(blockState, world.getBlockEntity(blockPos),
+        this.soundHandler.setInteractionState(world, blockState, world.getBlockEntity(blockPos),
                 player.getStackInHand(hand), player.getMainHandStack(), player.getOffHandStack());
     }
 

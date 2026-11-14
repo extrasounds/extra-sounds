@@ -2,7 +2,6 @@ package dev.stashy.extrasounds.mc1_19_3.runtime;
 
 import dev.stashy.extrasounds.logics.runtime.VersionedBlockStateWrapper;
 import dev.stashy.extrasounds.logics.runtime.VersionedSoundEventWrapper;
-import net.minecraft.block.BlockState;
 import net.minecraft.sound.SoundEvent;
 import net.minecraft.util.Identifier;
 

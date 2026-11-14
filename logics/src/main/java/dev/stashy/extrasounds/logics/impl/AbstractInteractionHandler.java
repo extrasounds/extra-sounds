@@ -18,10 +18,13 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.hit.EntityHitResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
+import net.minecraft.world.World;
 
+import java.util.Objects;
 import java.util.Optional;
 
 public abstract class AbstractInteractionHandler {
+    protected World world;
     protected VersionedBlockStateWrapper blockState;
     protected BlockEntity blockEntity;
     protected Block block;
@@ -51,11 +54,14 @@ public abstract class AbstractInteractionHandler {
 
     protected abstract boolean shouldSoundArmorStandPreferred(ItemStack currentStack, ItemStack preferred);
 
+    protected abstract boolean isCandleCakeBlocks(VersionedBlockStateWrapper blockState);
+
     private boolean canInteractBlock(PlayerEntity player) {
         return !player.isSneaking() || (player.isSneaking() && this.mainHandStack.isEmpty() && this.offHandStack.isEmpty());
     }
 
-    public final void setInteractionState(VersionedBlockStateWrapper blockState, BlockEntity blockEntity, ItemStack stackInHand, ItemStack mainHandStack, ItemStack offHandStack) {
+    public final void setInteractionState(World world, VersionedBlockStateWrapper blockState, BlockEntity blockEntity, ItemStack stackInHand, ItemStack mainHandStack, ItemStack offHandStack) {
+        this.world = world;
         this.blockState = blockState;
         this.blockEntity = blockEntity;
         this.block = blockState.getBlockImpl();
@@ -121,8 +127,30 @@ public abstract class AbstractInteractionHandler {
                 ExtraSounds.MANAGER.blockInteract(potBlock.getContent().asItem().getStackForRender(), blockPos);
             }
         } else if (this.block == Blocks.JUKEBOX && this.blockState.containsProperty(JukeboxBlock.HAS_RECORD) && bCanInteract) {
+            // Jukebox
             if (this.blockState.getProperty(JukeboxBlock.HAS_RECORD)) {
                 ExtraSounds.MANAGER.blockInteract(Sounds.Actions.JUKEBOX_EJECT, blockPos);
+            }
+        } else if (this.block == Blocks.CAKE && this.blockState.containsProperty(CakeBlock.BITES) && bCanInteract) {
+            // Cake
+            final int bites = this.blockState.getProperty(CakeBlock.BITES);
+            final VersionedBlockStateWrapper afterState = Objects.requireNonNull(VersionedBlockStateWrapper.newInstance(this.world.getBlockState(blockPos)));
+            final int afterBites;
+            if (this.isCandleCakeBlocks(afterState)) {
+                afterBites = 0;
+            } else if (afterState.containsProperty(CakeBlock.BITES)) {
+                afterBites = afterState.getProperty(CakeBlock.BITES);
+            } else {
+                afterBites = 7;
+            }
+            if (bites < afterBites) {
+                ExtraSounds.MANAGER.blockInteract(Sounds.Actions.CAKE_BITE, blockPos);
+            }
+        } else if (this.isCandleCakeBlocks(this.blockState) && bCanInteract) {
+            // Candle Cake
+            final VersionedBlockStateWrapper afterState = Objects.requireNonNull(VersionedBlockStateWrapper.newInstance(this.world.getBlockState(blockPos)));
+            if (afterState.getBlockImpl() == Blocks.CAKE) {
+                ExtraSounds.MANAGER.blockInteract(Sounds.Actions.CAKE_BITE, blockPos);
             }
         }
     }

@@ -131,6 +131,16 @@
       "extrasounds:item/bone/pickup5"
     ]
   },
+  "action.cake.bite": {
+    "sounds": [
+      "extrasounds:entity/generic/bite1",
+      "extrasounds:entity/generic/bite2",
+      "extrasounds:entity/generic/bite3",
+      "extrasounds:entity/generic/bite4",
+      "extrasounds:entity/generic/bite5",
+      "extrasounds:entity/generic/bite6"
+    ]
+  },
   "effect.integrated.remove.negative": {
     "sounds": [
       {
