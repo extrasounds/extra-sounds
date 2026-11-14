@@ -15,20 +15,20 @@ public final class VanillaGenerator extends BaseVanillaGenerator {
     protected SoundGenerator generate() {
         return SoundGenerator.of(item -> {
             if (item instanceof BlockItem) {
-                return this.generateFromBlock(((BlockItem) item).getBlock());
+                return generateFromBlock(((BlockItem) item).getBlock());
             } else if (item instanceof ToolItem) {
                 final ToolMaterial mats = ((ToolItem) item).getMaterial();
                 if (mats instanceof ToolMaterials) {
-                    return this.generateFromToolMaterial((ToolMaterials) mats);
+                    return generateFromToolMaterial((ToolMaterials) mats);
                 }
                 return SoundDefinition.of(aliased(Gear.GENERIC));
             } else if (item instanceof ArmorItem) {
                 final ArmorMaterial mats = ((ArmorItem) item).getMaterial();
                 if (mats instanceof ArmorMaterials) {
-                    return this.generateFromArmorMaterial((ArmorMaterials) mats);
+                    return generateFromArmorMaterial((ArmorMaterials) mats);
                 }
                 return SoundDefinition.of(aliased(Gear.GENERIC));
-            } else if (this.isPotionItem(item)) {
+            } else if (isPotionItem(item)) {
                 return SoundDefinition.of(aliased(POTION));
             } else if (item instanceof BucketItem) {
                 final SoundEntry soundEntry = ((BucketItem) item).fluid.getBucketFillSound().map(sound -> event(sound.getId(), 0.7f)).orElse(aliased(METAL));
@@ -39,15 +39,15 @@ public final class VanillaGenerator extends BaseVanillaGenerator {
                 return SoundDefinition.of(aliased(BUNDLES));
             }
 
-            return super.generalSounds(item);
+            return generalSounds(item);
         });
     }
 
-    private boolean isPotionItem(Item item) {
+    private static boolean isPotionItem(Item item) {
         return item instanceof PotionItem || item instanceof ExperienceBottleItem;
     }
 
-    private SoundDefinition generateFromToolMaterial(ToolMaterials mats) {
+    private static SoundDefinition generateFromToolMaterial(ToolMaterials mats) {
         switch (mats) {
             case WOOD:
                 return SoundDefinition.of(aliased(Gear.WOOD));
@@ -66,7 +66,7 @@ public final class VanillaGenerator extends BaseVanillaGenerator {
         }
     }
 
-    private SoundDefinition generateFromArmorMaterial(ArmorMaterials mats) {
+    private static SoundDefinition generateFromArmorMaterial(ArmorMaterials mats) {
         switch (mats) {
             case IRON:
                 return SoundDefinition.of(aliased(Gear.IRON));

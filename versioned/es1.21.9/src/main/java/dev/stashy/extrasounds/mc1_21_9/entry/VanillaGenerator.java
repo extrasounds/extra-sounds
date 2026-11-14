@@ -42,10 +42,10 @@ public final class VanillaGenerator extends BaseVanillaGenerator {
                         return SoundDefinition.of(event(blockSoundId, 0.6f));
                     }
                 }
-                return this.generateFromBlock(block);
+                return generateFromBlock(block);
             } else if (item.getComponents().contains(DataComponentTypes.REPAIRABLE)) {
-                return this.generateFromRepairable(item.getComponents().get(DataComponentTypes.REPAIRABLE));
-            } else if (this.isPotionItem(item)) {
+                return generateFromRepairable(item.getComponents().get(DataComponentTypes.REPAIRABLE));
+            } else if (isPotionItem(item)) {
                 return SoundDefinition.of(aliased(POTION));
             } else if (item instanceof GoatHornItem) {
                 return SoundDefinition.of(single(LOOSE_METAL.getId(), 0.6f, 0.9f, Sound.RegistrationType.SOUND_EVENT));
@@ -65,15 +65,15 @@ public final class VanillaGenerator extends BaseVanillaGenerator {
                 return SoundDefinition.of(aliased(BUNDLES));
             }
 
-            return super.generalSounds(item);
+            return generalSounds(item);
         });
     }
 
-    private boolean isPotionItem(Item item) {
+    private static boolean isPotionItem(Item item) {
         return item instanceof PotionItem || item instanceof ExperienceBottleItem || item == Items.OMINOUS_BOTTLE;
     }
 
-    private SoundDefinition generateFromRepairable(Object component) {
+    private static SoundDefinition generateFromRepairable(Object component) {
         if (component == null) {
             return SoundDefinition.of(aliased(Gear.GENERIC));
         }

@@ -33,43 +33,43 @@ public abstract class BaseVanillaGenerator {
 
     protected abstract SoundGenerator generate();
 
-    protected String getItemIdPath(Item item) {
+    protected static String getItemIdPath(Item item) {
         return ExtraSounds.MAIN.getItemId(item).getPath();
     }
 
-    private boolean isBrickItem(Item item) {
-        final String idPath = this.getItemIdPath(item);
+    private static boolean isBrickItem(Item item) {
+        final String idPath = getItemIdPath(item);
         return item == Items.BRICK || idPath.endsWith("pottery_sherd") || idPath.startsWith("pottery_shard");
     }
 
-    private boolean isGearGoldenItem(Item item) {
+    private static boolean isGearGoldenItem(Item item) {
         return item instanceof CompassItem || item instanceof ShearsItem;
     }
 
-    private boolean isGearLeatherItem(Item item) {
-        return item instanceof LeadItem || this.getItemIdPath(item).equals("elytra") ||
-                this.getItemIdPath(item).equals("saddle") ||
-                this.getItemIdPath(item).endsWith("_harness");
+    private static boolean isGearLeatherItem(Item item) {
+        return item instanceof LeadItem || getItemIdPath(item).equals("elytra") ||
+                getItemIdPath(item).equals("saddle") ||
+                getItemIdPath(item).endsWith("_harness");
     }
 
-    private boolean isGearGenericItem(Item item) {
+    private static boolean isGearGenericItem(Item item) {
         return item instanceof BowItem || item instanceof CrossbowItem || item instanceof FishingRodItem ||
                 item instanceof CarrotOnAStickItem;
     }
 
-    private boolean isPaperItem(Item item) {
+    private static boolean isPaperItem(Item item) {
         return getItemIdPath(item).endsWith("banner_pattern") || item instanceof WritableBookItem ||
                 item instanceof WrittenBookItem || item instanceof EmptyMapItem ||
                 item instanceof FilledMapItem || item instanceof NameTagItem || item instanceof KnowledgeBookItem ||
                 item == Items.BOOK || item == Items.ENCHANTED_BOOK;
     }
 
-    private boolean isStewItem(Item item) {
+    private static boolean isStewItem(Item item) {
         return item == Items.SUSPICIOUS_STEW || item == Items.RABBIT_STEW ||
                 item == Items.BEETROOT_SOUP || item == Items.MUSHROOM_STEW;
     }
 
-    protected SoundDefinition generateFromBlock(Block block) {
+    protected static SoundDefinition generateFromBlock(Block block) {
         final BlockState blockState = block.getDefaultState();
         final Identifier blockSoundId = Objects.requireNonNull(VersionedSoundEventWrapper.fromBlockState(VersionedBlockStateWrapper.newInstance(blockState))).getId();
 
@@ -90,7 +90,7 @@ public abstract class BaseVanillaGenerator {
         return SoundDefinition.of(event(blockSoundId, 1.3f));
     }
 
-    protected SoundDefinition generalSounds(Item item) {
+    protected static SoundDefinition generalSounds(Item item) {
         if (item instanceof BoatItem) {
             return SoundDefinition.of(aliased(BOAT));
         } else if (item instanceof MinecartItem) {
@@ -103,19 +103,19 @@ public abstract class BaseVanillaGenerator {
             return SoundDefinition.of(aliased(DUST));
         } else if (item instanceof SpawnEggItem) {
             return SoundDefinition.of(aliased(WET_SLIPPERY));
-        } else if (this.getItemIdPath(item).startsWith("music_disc_")) {
+        } else if (getItemIdPath(item).startsWith("music_disc_")) {
             return SoundDefinition.of(aliased(MUSIC_DISC));
-        } else if (this.isBrickItem(item)) {
+        } else if (isBrickItem(item)) {
             return SoundDefinition.of(aliased(BRICK));
-        } else if (this.isGearGoldenItem(item)) {
+        } else if (isGearGoldenItem(item)) {
             return SoundDefinition.of(aliased(Gear.GOLDEN));
-        } else if (this.isGearLeatherItem(item)) {
+        } else if (isGearLeatherItem(item)) {
             return SoundDefinition.of(aliased(Gear.LEATHER));
-        } else if (this.isGearGenericItem(item)) {
+        } else if (isGearGenericItem(item)) {
             return SoundDefinition.of(aliased(Gear.GENERIC));
-        } else if (this.isPaperItem(item)) {
+        } else if (isPaperItem(item)) {
             return SoundDefinition.of(aliased(PAPER));
-        } else if (this.isStewItem(item)) {
+        } else if (isStewItem(item)) {
             return SoundDefinition.of(aliased(BOWL));
         } else if (item instanceof EggItem) {
             return SoundDefinition.of(aliased(EGG));

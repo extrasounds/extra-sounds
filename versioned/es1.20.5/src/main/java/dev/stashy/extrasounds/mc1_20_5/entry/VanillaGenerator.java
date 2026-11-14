@@ -27,16 +27,16 @@ public final class VanillaGenerator extends BaseVanillaGenerator {
                         return SoundDefinition.of(event(blockSoundId, 0.6f));
                     }
                 }
-                return this.generateFromBlock(block);
+                return generateFromBlock(block);
             } else if (item instanceof ToolItem) {
                 final ToolMaterial mats = ((ToolItem) item).getMaterial();
                 if (mats instanceof ToolMaterials) {
-                    return this.generateFromToolMaterial((ToolMaterials) mats);
+                    return generateFromToolMaterial((ToolMaterials) mats);
                 }
                 return SoundDefinition.of(aliased(Gear.GENERIC));
             } else if (item instanceof ArmorItem) {
-                return this.generateFromArmorMaterial(((ArmorItem) item).getMaterial().value());
-            } else if (this.isPotionItem(item)) {
+                return generateFromArmorMaterial(((ArmorItem) item).getMaterial().value());
+            } else if (isPotionItem(item)) {
                 return SoundDefinition.of(aliased(POTION));
             } else if (item instanceof GoatHornItem) {
                 return SoundDefinition.of(single(LOOSE_METAL.getId(), 0.8f, 0.9f, Sound.RegistrationType.SOUND_EVENT));
@@ -53,15 +53,15 @@ public final class VanillaGenerator extends BaseVanillaGenerator {
                 return SoundDefinition.of(aliased(BUNDLES));
             }
 
-            return super.generalSounds(item);
+            return generalSounds(item);
         });
     }
 
-    private boolean isPotionItem(Item item) {
+    private static boolean isPotionItem(Item item) {
         return item instanceof PotionItem || item instanceof ExperienceBottleItem || item instanceof OminousBottleItem;
     }
 
-    private SoundDefinition generateFromToolMaterial(ToolMaterials mats) {
+    private static SoundDefinition generateFromToolMaterial(ToolMaterials mats) {
         switch (mats) {
             case WOOD:
                 return SoundDefinition.of(aliased(Gear.WOOD));
@@ -80,7 +80,7 @@ public final class VanillaGenerator extends BaseVanillaGenerator {
         }
     }
 
-    private SoundDefinition generateFromArmorMaterial(ArmorMaterial mat) {
+    private static SoundDefinition generateFromArmorMaterial(ArmorMaterial mat) {
         if (mat == null) {
             return SoundDefinition.of(aliased(Gear.GENERIC));
         } else if (mat == ArmorMaterials.IRON.value()) {
