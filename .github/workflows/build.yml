@@ -3,7 +3,7 @@
 # certain platforms or Java versions, and provides a first line of defence
 # against bad commits.
 
-name: Build and Release
+name: Dev Build
 on:
   push:
     branches:
@@ -11,9 +11,6 @@ on:
       - legacy
       - 'port/**'
       - 'workflow/**'
-    tags:
-      - 'v3/**'
-      - 'legacy/**'
   pull_request:
 
 jobs:
@@ -41,10 +38,6 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           PULL_SHA: ${{ github.event.pull_request.head.sha }}
 
-      - name: Export Version
-        if: github.ref_type == 'tag'
-        run: echo "VERSION=${GITHUB_REF_NAME#*/}" >> $GITHUB_ENV
-
       - name: Java ${{ matrix.java }} setup
         uses: actions/setup-java@be666c2fcd27ec809703dec50e508c2fdc7f6654 # v5.2.0
         with:
@@ -60,7 +53,7 @@ jobs:
         uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5.0.2
 
       - name: Gradle build
-        run: ./gradlew build -PverStr=${VERSION}
+        run: ./gradlew --no-daemon build
 
       - name: Capture build artifacts
         if: ${{ runner.os == 'Linux' }} # Only upload artifacts built from LTS java on one OS
@@ -68,11 +61,3 @@ jobs:
         with:
           name: "extrasounds-dev+${{env.SHORT_SHA}}"
           path: build/libs/
-
-      - name: Create GitHub Release
-        if: github.ref_type == 'tag'
-        uses: softprops/action-gh-release@153bb8e04406b158c6c84fc1615b65b24149a1fe # v2.6.1
-        with:
-          files: build/libs/*.jar
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
