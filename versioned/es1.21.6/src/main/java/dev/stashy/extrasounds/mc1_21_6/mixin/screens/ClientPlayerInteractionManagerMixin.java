@@ -24,7 +24,7 @@ import java.util.List;
 public abstract class ClientPlayerInteractionManagerMixin {
     @Inject(method = "clickSlot", at = @At("HEAD"))
     private void extrasounds$inventoryClickEvent(int syncId, int slotIndex, int button, SlotActionType actionType, PlayerEntity player, CallbackInfo ci) {
-        if (player == null) {
+        if (player == null || player.isSpectator()) {
             return;
         }
         ScreenHandler screenHandler = player.currentScreenHandler;

@@ -24,7 +24,7 @@ public abstract class AbstractCreativeInventoryHandler {
         final InventoryClickState state = new InventoryClickState(slot, slotId, cursor, actionType, button, this.getTabType());
         final boolean bOnCreativeTab = state.isOnCreativeTab();
 
-        if (player == null) {
+        if (player == null || player.isSpectator()) {
             return;
         }
 
