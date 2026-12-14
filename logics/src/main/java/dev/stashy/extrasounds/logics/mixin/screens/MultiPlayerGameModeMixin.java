@@ -23,7 +23,7 @@ import java.util.List;
 public abstract class MultiPlayerGameModeMixin {
     @Inject(method = "handleContainerInput", at = @At("HEAD"))
     private void extrasounds$inventoryClickEvent(int syncId, int slotIndex, int button, ContainerInput input, Player player, CallbackInfo ci) {
-        if (player == null) {
+        if (player == null || player.isSpectator()) {
             return;
         }
         AbstractContainerMenu screenHandler = player.containerMenu;
