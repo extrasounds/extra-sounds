@@ -18,7 +18,7 @@ import net.minecraft.world.item.Items;
 public final class EntitySoundHandler {
     public enum EffectType {
         ADD,
-        REMOVE
+        REMOVE,
     }
 
     public void onEffectChanged(MobEffect effect, EffectType type) {
@@ -56,6 +56,6 @@ public final class EntitySoundHandler {
             return;
         }
 
-        ExtraSounds.MANAGER.playSoundUI(ExtraSounds.MANAGER.getSoundByItem(item, SoundType.DEFAULT), SoundType.ENTITY);
+        ExtraSounds.MANAGER.playSoundUI(ExtraSounds.MANAGER.getSoundByItem(item, SoundType.DEFAULT_UI), SoundType.ENTITY);
     }
 }

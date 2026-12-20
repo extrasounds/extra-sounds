@@ -4,7 +4,7 @@ import dev.stashy.extrasounds.logics.Mixers;
 import net.minecraft.sounds.SoundSource;
 
 public enum SoundType {
-    DEFAULT(1f, Mixers.SCREENS, "item.pickup"),
+    DEFAULT_UI(1f, Mixers.SCREENS, "item.pickup"),
     GRAB(1f, Mixers.SCREENS, "item.pickup"),
     PLACE(0.9f, Mixers.SCREENS, "item.place"),
     HOTBAR(1f, Mixers.HOTBAR, "item.select"),
@@ -13,8 +13,8 @@ public enum SoundType {
     SCREENSHOT(1f, Mixers.SCREENSHOT, "ui.chat"),
     EFFECTS(1f, Mixers.EFFECTS, "effects"),
     TYPING(1f, Mixers.TYPING, "ui.typing"),
-    ITEM_INTR(1f, Mixers.ITEM_INTR, "item.interact"),
-    BLOCK_INTR(1f, Mixers.BLOCK_INTR, "block.interact"),
+    ITEM_INTR(1f, Mixers.ITEM_INTR, "item.pickup"),
+    BLOCK_INTR(1f, Mixers.BLOCK_INTR, "item.pickup"),
     ENTITY(1f, Mixers.ENTITY, "entity");
 
     public final float pitch;

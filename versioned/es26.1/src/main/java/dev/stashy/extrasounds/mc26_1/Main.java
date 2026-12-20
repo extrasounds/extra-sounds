@@ -4,7 +4,6 @@ import dev.stashy.extrasounds.logics.VersionedMain;
 import dev.stashy.extrasounds.logics.impl.state.InventoryClickState;
 import dev.stashy.extrasounds.logics.impl.state.SlotActionType;
 import dev.stashy.extrasounds.logics.runtime.VersionedSoundEventWrapper;
-import dev.stashy.extrasounds.sounds.SoundType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.core.IdMap;
@@ -64,10 +63,5 @@ public final class Main extends VersionedMain {
     @Override
     public float getSoundVolume(SoundSource soundCategory) {
         return Minecraft.getInstance().options.getSoundSourceVolume(soundCategory);
-    }
-
-    @Override
-    public void stopSound(VersionedSoundEventWrapper event, SoundType type) {
-        Minecraft.getInstance().getSoundManager().stop(event.getId(), type.category);
     }
 }

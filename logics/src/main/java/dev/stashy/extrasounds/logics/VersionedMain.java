@@ -41,8 +41,6 @@ public abstract class VersionedMain {
 
     public abstract float getSoundVolume(SoundSource soundCategory);
 
-    public abstract void stopSound(VersionedSoundEventWrapper event, SoundType type);
-
     public final Identifier[] getItemIdWithComponents(ItemStack itemStack, DataComponentType<?>... components) {
         final List<Identifier> result = new ArrayList<>();
         result.add(this.getItemId(itemStack.getItem()));
