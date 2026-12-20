@@ -5,6 +5,16 @@ import net.minecraft.screen.ScreenTexts;
 import net.minecraft.text.Text;
 
 public class TextImpl extends VersionedText {
+    private final Text instance;
+
+    public TextImpl() {
+        this.instance = empty();
+    }
+
+    public TextImpl(Text copyFrom) {
+        this.instance = copyFrom;
+    }
+
     @Override
     public Text empty() {
         return Text.empty();
@@ -23,5 +33,10 @@ public class TextImpl extends VersionedText {
     @Override
     public Text translatable(String key, Object... args) {
         return Text.translatable(key, args);
+    }
+
+    @Override
+    public String asString() {
+        return this.instance.getString();
     }
 }

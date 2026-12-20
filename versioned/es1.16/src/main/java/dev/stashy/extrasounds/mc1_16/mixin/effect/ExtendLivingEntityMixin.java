@@ -7,7 +7,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.Map;
 
@@ -16,8 +16,11 @@ public abstract class ExtendLivingEntityMixin {
     @Shadow
     public abstract Map<StatusEffect, StatusEffectInstance> getActiveStatusEffects();
 
-    @Inject(method = "onStatusEffectApplied", at = @At("HEAD"))
-    protected void extrasounds$invokeOnStatusEffectApplied_AtHead(StatusEffectInstance effect, CallbackInfo ci) {
+    @Inject(
+            method = "addStatusEffect",
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/LivingEntity;onStatusEffectApplied(Lnet/minecraft/entity/effect/StatusEffectInstance;)V")
+    )
+    protected void extrasounds$invokeAddStatusEffect_OnApplied(StatusEffectInstance effect, CallbackInfoReturnable<Boolean> cir) {
         // Empty body for overrideable injection point
     }
 }

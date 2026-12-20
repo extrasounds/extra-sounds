@@ -8,7 +8,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
@@ -20,8 +19,8 @@ public abstract class ClientPlayerEntityMixin extends ExtendLivingEntityMixin {
     private final EntitySoundHandler soundHandler = new EntitySoundHandler();
 
     @Override
-    protected void extrasounds$invokeOnStatusEffectApplied_AtHead(StatusEffectInstance effect, CallbackInfo ci) {
-        super.extrasounds$invokeOnStatusEffectApplied_AtHead(effect, ci);
+    protected void extrasounds$invokeAddStatusEffect_OnApplied(StatusEffectInstance effect, CallbackInfoReturnable<Boolean> cir) {
+        super.extrasounds$invokeAddStatusEffect_OnApplied(effect, cir);
         if (!effect.shouldShowIcon() || effect.getDuration() < 1) {
             return;
         }

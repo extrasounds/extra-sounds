@@ -3,6 +3,7 @@ package dev.stashy.extrasounds.logics.impl;
 import dev.stashy.extrasounds.logics.ExtraSounds;
 import dev.stashy.extrasounds.logics.debug.DebugUtils;
 import dev.stashy.extrasounds.logics.runtime.VersionedSoundEventWrapper;
+import dev.stashy.extrasounds.logics.runtime.VersionedText;
 import dev.stashy.extrasounds.sounds.SoundType;
 import dev.stashy.extrasounds.sounds.Sounds;
 import net.minecraft.entity.Entity;
@@ -21,14 +22,14 @@ import java.util.Set;
 public final class EntitySoundHandler {
     public enum EffectType {
         ADD,
-        REMOVE
+        REMOVE,
     }
 
     private final Set<StatusEffect> statusEffects = new HashSet<>();
 
     public void onEffectChanged(StatusEffect effect, EffectType type) {
         if (DebugUtils.DEBUG) {
-            ExtraSounds.LOGGER.info("EffectType = {}, Effect = {}", type, effect);
+            ExtraSounds.LOGGER.info("EffectType = {}, Effect = {}", type, VersionedText.newInstance(effect.method_5560()).asString());
         }
 
         final VersionedSoundEventWrapper sound;

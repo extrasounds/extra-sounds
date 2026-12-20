@@ -168,7 +168,7 @@ public final class SoundManager {
     }
 
     public void blockInteract(ItemStack itemStack, BlockPos position) {
-        this.blockInteract(this.getSoundByStack(itemStack, SoundType.DEFAULT), position);
+        this.blockInteract(this.getSoundByStack(itemStack, SoundType.DEFAULT_UI), position);
     }
 
     public void playSoundUI(VersionedSoundEventWrapper snd, SoundType type) {
@@ -239,6 +239,7 @@ public final class SoundManager {
                     position.getX() + 0.5, position.getY() + 0.5, position.getZ() + 0.5, false
             );
         }
+        this.stopSound(snd, category);
         this.playSound(Objects.requireNonNull(soundInstance));
     }
 
@@ -294,8 +295,8 @@ public final class SoundManager {
         this.playSoundUI(Sounds.ITEM_DROP, category, pitch, Mixers.ITEM_DROP);
     }
 
-    public void stopSound(VersionedSoundEventWrapper e, SoundType type) {
-        MinecraftClient.getInstance().getSoundManager().stopSounds(e.getId(), type.category);
+    public void stopSound(VersionedSoundEventWrapper e, SoundCategory category) {
+        MinecraftClient.getInstance().getSoundManager().stopSounds(e.getId(), category);
     }
 
 

@@ -47,12 +47,12 @@ public abstract class AbstractCreativeInventoryHandler {
             // With holding the Shift key; (slotActionType == QUICK_MOVE)
             if (bOnCreativeTab && !bCreativeSlot && !state.getSlotStack().isEmpty()) {
                 // Quick move from Hotbar to Creative slots; stack will be deleted.
-                ExtraSounds.MANAGER.playSoundUI(Sounds.ITEM_DELETE_PARTIAL, SoundType.GRAB);
+                ExtraSounds.MANAGER.playSoundUI(Sounds.ITEM_DELETE_PARTIAL, SoundType.DEFAULT_UI);
                 return;
             }
             if (bMatchDeleteSlot) {
                 // Shift + Click on deleteItemSlot; clearing Inventory.
-                ExtraSounds.MANAGER.playSoundUI(Sounds.ITEM_DELETE_ALL, SoundType.GRAB);
+                ExtraSounds.MANAGER.playSoundUI(Sounds.ITEM_DELETE_ALL, SoundType.DEFAULT_UI);
                 return;
             }
         }
@@ -60,7 +60,7 @@ public abstract class AbstractCreativeInventoryHandler {
         if (!state.cursorStack.isEmpty()) {
             if (bMatchDeleteSlot) {
                 // Clicked deleteItemSlot.
-                ExtraSounds.MANAGER.playSoundUI(Sounds.ITEM_DELETE_PARTIAL, SoundType.GRAB);
+                ExtraSounds.MANAGER.playSoundUI(Sounds.ITEM_DELETE_PARTIAL, SoundType.DEFAULT_UI);
                 return;
             }
 
@@ -77,7 +77,7 @@ public abstract class AbstractCreativeInventoryHandler {
                     return;
                 } else if (slotId >= 0 && actionType != SlotActionTypeImpl.CLONE) {
                     // Clicking on another slot will delete or decrement the cursor stack.
-                    ExtraSounds.MANAGER.playSoundUI(Sounds.ITEM_DELETE_PARTIAL, SoundType.GRAB);
+                    ExtraSounds.MANAGER.playSoundUI(Sounds.ITEM_DELETE_PARTIAL, SoundType.DEFAULT_UI);
                     return;
                 }
             }

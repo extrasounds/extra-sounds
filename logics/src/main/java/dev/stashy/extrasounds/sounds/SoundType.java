@@ -4,7 +4,7 @@ import dev.stashy.extrasounds.logics.Mixers;
 import net.minecraft.sound.SoundCategory;
 
 public enum SoundType {
-    DEFAULT(1f, Mixers.SCREENS, "item.pickup"),
+    DEFAULT_UI(1f, Mixers.SCREENS, "item.pickup"),
     GRAB(1f, Mixers.SCREENS, "item.pickup"),
     PLACE(0.9f, Mixers.SCREENS, "item.place"),
     HOTBAR(1f, Mixers.HOTBAR, "item.select"),

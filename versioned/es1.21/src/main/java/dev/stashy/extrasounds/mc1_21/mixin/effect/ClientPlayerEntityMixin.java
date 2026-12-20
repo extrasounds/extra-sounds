@@ -6,7 +6,6 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.effect.StatusEffect;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.registry.entry.RegistryEntry;
-import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -23,7 +22,7 @@ public abstract class ClientPlayerEntityMixin extends ExtendLivingEntityMixin {
     private final EntitySoundHandler soundHandler = new EntitySoundHandler();
 
     @Override
-    protected void extrasounds$invokeOnStatusEffectApplied_AtHead(StatusEffectInstance effect, @Nullable Entity source, CallbackInfo ci) {
+    protected void extrasounds$invokeOnStatusEffectApplied_AtHead(StatusEffectInstance effect, Entity source, CallbackInfo ci) {
         super.extrasounds$invokeOnStatusEffectApplied_AtHead(effect, source, ci);
         if (!effect.shouldShowIcon() || effect.isDurationBelow(1)) {
             return;

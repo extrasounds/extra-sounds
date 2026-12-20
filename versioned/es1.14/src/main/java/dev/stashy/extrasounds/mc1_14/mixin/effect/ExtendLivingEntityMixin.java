@@ -17,7 +17,7 @@ public abstract class ExtendLivingEntityMixin {
     public abstract Map<StatusEffect, StatusEffectInstance> getActiveStatusEffects();
 
     @Inject(method = "method_6020", at = @At("HEAD"))
-    protected void extrasounds$invokeAddStatusEffect_AtHead(StatusEffectInstance effect, CallbackInfo ci) {
+    protected void extrasounds$invokeOnStatusEffectApplied_AtHead(StatusEffectInstance effect, CallbackInfo ci) {
         // Empty body for overrideable injection point
     }
 }

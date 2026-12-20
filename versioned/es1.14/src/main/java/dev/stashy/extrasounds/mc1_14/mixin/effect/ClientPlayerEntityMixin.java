@@ -20,8 +20,8 @@ public abstract class ClientPlayerEntityMixin extends ExtendLivingEntityMixin {
     private final EntitySoundHandler soundHandler = new EntitySoundHandler();
 
     @Override
-    protected void extrasounds$invokeAddStatusEffect_AtHead(StatusEffectInstance effect, CallbackInfo ci) {
-        super.extrasounds$invokeAddStatusEffect_AtHead(effect, ci);
+    protected void extrasounds$invokeOnStatusEffectApplied_AtHead(StatusEffectInstance effect, CallbackInfo ci) {
+        super.extrasounds$invokeOnStatusEffectApplied_AtHead(effect, ci);
         if (!effect.shouldShowIcon() || effect.getDuration() < 1) {
             return;
         }

@@ -52,7 +52,7 @@ public abstract class ClientPlayerEntityMixin extends AbstractClientPlayerEntity
             return;
         }
 
-        ExtraSounds.MANAGER.stopSound(this.extrasounds$playingSound, SoundType.ITEM_INTR);
+        ExtraSounds.MANAGER.stopSound(this.extrasounds$playingSound, SoundType.ITEM_INTR.category);
 
         if (this.extrasounds$playingSound == Sounds.Actions.SHIELD_BLOCK_START) {
             ExtraSounds.MANAGER.playSoundUI(Sounds.Actions.SHIELD_BLOCK_STOP, SoundType.ITEM_INTR);
