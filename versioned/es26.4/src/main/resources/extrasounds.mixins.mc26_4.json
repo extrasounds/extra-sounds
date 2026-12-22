@@ -8,6 +8,7 @@
     "hotbar.MultiPlayerGameModeMixin",
     "screens.AbstractContainerScreenMixin",
     "screens.CreativeModeInventoryScreenMixin",
+    "screens.ExtendScreenMixin",
     "screens.GuiMixin",
     "screens.ScrollableLayoutMixin",
     "typing.SignLineEditBoxMixin"
