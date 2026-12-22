@@ -62,6 +62,7 @@ When you find a bug or compatibility problem, [you can raise an issue](https://g
 * Status effect/potion sounds
 * Item interaction sounds on Hotbar
   - Pulling bow sound
+  - Raising / Lowering shield sound
 * Block interaction sounds
   - Campfire
   - Flower pot
@@ -71,6 +72,7 @@ When you find a bug or compatibility problem, [you can raise an issue](https://g
   - Redstone Ores
   - Armor stand
   - Jukebox
+  - Cake / Candle Cake
 * Mod integrations
   - [RoughlyEnoughItems](https://modrinth.com/mod/rei)
   - [MidnightControls](https://modrinth.com/mod/midnightcontrols)

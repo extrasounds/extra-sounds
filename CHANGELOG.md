@@ -1,8 +1,18 @@
 # Changelog
 
-## [3.0.1-legacy+1.21.11+1.14-build.4] - 2026-11-14
+## [3.0.2-legacy+1.21.11+1.14-build.5] - 2026-12-22
+### ✨ Added
+
+* New sounds:
+  - Eating Cake
+  - Raising / Lowering Shield
+
 ### 🔧 Fixed
 
+* Outdated Javadoc.
+* Unexpected sounds:
+  - Bundle sound
+  - Slot sound on CreativeInventory screen
 * Typing sounds on OverlaySearchField of [RoughlyEnoughItems](https://modrinth.com/mod/rei): 1.21.9 - 1.21.11
 
 ## [3.0.1-legacy+1.21.11+1.14-build.3] - 2026-07-15
