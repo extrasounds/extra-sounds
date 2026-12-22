@@ -9,8 +9,6 @@
 [![Latest build on GitHub]](https://github.com/extrasounds/extra-sounds/releases?q=v3)
 [![Legacy build on GitHub]](https://github.com/extrasounds/extra-sounds/releases?q=legacy)
 
-**[Modrinth](https://modrinth.com/mod/extrasounds)**
-
 Originally created by the great Stashymane, which has sadly been discontinued.
 
 Alpha version artifacts may still be available
@@ -24,6 +22,8 @@ Works with the following Minecraft versions:
 * Minecraft 26 family:
   - 26.1 - 26.1.2
   - 26.2
+  - 26.3
+  - 26.4 - 26.4.1
 
 When you find a bug or compatibility problem, [you can raise an issue](https://github.com/extrasounds/extra-sounds/issues/new?assignees=&labels=bug&projects=&template=bug_report.yml).
 
@@ -47,6 +47,7 @@ Support for Minecraft 1.x is available on [the legacy branch](https://github.com
 * Status effect/potion sounds
 * Item interaction sounds on Hotbar
   - Pulling bow sound
+  - Raising / Lowering shield sound
 * Block interaction sounds
   - Campfire
   - Flower pot
@@ -56,9 +57,10 @@ Support for Minecraft 1.x is available on [the legacy branch](https://github.com
   - Redstone Ores
   - Armor stand
   - Jukebox
+  - Cake / Candle Cake
 * Mod integrations
   - [RoughlyEnoughItems](https://modrinth.com/mod/rei)
-  - [MidnightControls](https://modrinth.com/mod/midnightcontrols)
+<!--  - [MidnightControls](https://modrinth.com/mod/midnightcontrols) -->
 * [Mod API for developers](https://github.com/extrasounds/extra-sounds/wiki/Custom-sounds-for-mod-developers)
 * [Every sound is configurable/registerable via resource packs](https://github.com/extrasounds/extra-sounds/wiki/Custom-sounds-for-resource-pack-creators)
 

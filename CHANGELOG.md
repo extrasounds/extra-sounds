@@ -1,5 +1,41 @@
 # Changelog
 
+## [3.0.2-26.4.1-alpha.1] - 2026-12-22
+### ✨ Added
+
+* New sounds:
+  - Icicle
+  - Ice crystal
+  - Ice ball
+  - Poplar blocks
+  - Wool stairs / slabs
+  - Concrete stairs / slabs
+  - Eating Cake
+  - Raising / Lowering Shield
+
+### 🔧 Fixed
+
+* Outdated Javadoc.
+* Unexpected sounds:
+  - Typing sound
+  - Bundle sound
+  - Slot sound on CreativeInventory screen
+  - Scroll sounds
+
+### ↻ Updated
+
+* Mod integrations:
+  - [RoughlyEnoughItems](https://modrinth.com/mod/rei)
+
+### 👷 Technical
+
+* Starting with 26.4, a new Registry called `BlockSoundSet` has been introduced,
+  and retrieving it requires synchronization with the server.
+  As a result, the timing for initializing the built-in sound pack has changed —
+  resource packs are now forced to reload immediately after connecting to a world.
+  This change also applies to singleplayer mode and affects all Minecraft versions from 26.x onwards.
+  The relevant mixin module is [`resource.ClientPacketListenerMixin (in logics)`](https://github.com/extrasounds/extra-sounds/blob/main/logics/src/main/java/dev/stashy/extrasounds/logics/mixin/resource/ClientPacketListenerMixin.java).
+
 ## [3.0.1-26.2-build.1] - 2026-08-03
 ### ✨ Added
 
