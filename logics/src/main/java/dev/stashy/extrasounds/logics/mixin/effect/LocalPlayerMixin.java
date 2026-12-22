@@ -20,6 +20,14 @@ public abstract class LocalPlayerMixin extends ExtendLivingEntityMixin {
     @Unique
     private final EntitySoundHandler soundHandler = new EntitySoundHandler();
 
+    @Unique
+    private static boolean extrasounds$shouldSound(MobEffectInstance effect) {
+        if (effect == null) {
+            return false;
+        }
+        return effect.showIcon() && !effect.endsWithin(1);
+    }
+
     @Override
     protected void extrasounds$invokeOnStatusEffectApplied_AtHead(MobEffectInstance effect, @Nullable Entity source, CallbackInfo ci) {
         super.extrasounds$invokeOnStatusEffectApplied_AtHead(effect, source, ci);

@@ -18,11 +18,9 @@ public abstract class AdvancementTabMixin {
 
     @Unique
     private final ScreenScrollHandler scrollHandler = new ScreenScrollHandler();
-    @Unique
-    private static final double SCROLL_THRESHOLD = 16.;
 
     @Inject(method = "scroll", at = @At("RETURN"))
     private void extrasounds$advancementScreenScroll(CallbackInfo ci) {
-        this.scrollHandler.onScroll((int) (this.scrollX / SCROLL_THRESHOLD), (int) (this.scrollY / SCROLL_THRESHOLD));
+        this.scrollHandler.onScroll((int) (this.scrollX / ScreenScrollHandler.SCROLL_THRESHOLD), (int) (this.scrollY / ScreenScrollHandler.SCROLL_THRESHOLD));
     }
 }

@@ -4,6 +4,7 @@ import dev.stashy.extrasounds.logics.ExtraSounds;
 import dev.stashy.extrasounds.logics.Mixers;
 import me.lonefelidae16.groominglib.api.McVersionInterchange;
 import net.minecraft.client.resources.sounds.SoundInstance;
+import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundSource;
 
@@ -38,4 +39,6 @@ public interface VersionedPositionedSoundInstanceWrapper extends SoundInstance {
 
         return null;
     }
+
+    boolean resolveSoundsImpl(SoundManager soundManager);
 }

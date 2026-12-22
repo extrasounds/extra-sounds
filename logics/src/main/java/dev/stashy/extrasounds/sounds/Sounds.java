@@ -7,6 +7,7 @@ import net.minecraft.client.resources.sounds.Sound;
 import net.minecraft.client.resources.sounds.SoundEventRegistration;
 import net.minecraft.resources.Identifier;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -79,11 +80,20 @@ public final class Sounds {
     }
 
     public static SoundEventRegistration single(Identifier id, float volume, float pitch, Sound.Type type) {
-        return new SoundEventRegistration(List.of(
-                (Sound) Objects.requireNonNull(
+        return create(new Identifier[]{id}, volume, pitch, type);
+    }
+
+    public static SoundEventRegistration create(Identifier[] ids, float volume, float pitch, Sound.Type type) {
+        List<Sound> soundList = new ArrayList<>();
+        for (Identifier id : ids) {
+            if (id != null) {
+                Sound instance = (Sound) Objects.requireNonNull(
                         VersionedSoundWrapper.newInstance(id, volume, pitch, 1,
                                 type, false, false, 16)
-                )
-        ), false, null);
+                );
+                soundList.add(instance);
+            }
+        }
+        return new SoundEventRegistration(soundList, false, null);
     }
 }
