@@ -17,7 +17,7 @@ dependencies {
 
     implementation "me.lonefelidae16:groominglib:${extraSounds.groom_version}"
 
-    compileOnly project(path: ':sound-categories:shared')
+    compileOnly project(path: ':sound-categories')
 
     // Integrations
     modCompileOnly "maven.modrinth:midnightcontrols:${extraSounds.mn_ctrls_version}"
