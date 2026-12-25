@@ -28,5 +28,14 @@
     "fabricloader": "*",
     "minecraft": "*",
     "soundcategories": "*"
+  },
+  "custom": {
+    "modmenu": {
+      "badges": [ "library" ],
+      "parent": "extrasounds",
+      "update_checker": false
+    },
+    "modmenu:api": true,
+    "modmenu:parent": "extrasounds"
   }
 }
