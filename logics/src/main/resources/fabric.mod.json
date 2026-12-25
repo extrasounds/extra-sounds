@@ -23,5 +23,12 @@
   "mixins": [
     "extrasounds.logics.mixins.json",
     "extrasounds.compat.mixins.json"
-  ]
+  ],
+  "custom": {
+    "modmenu": {
+      "badges": [ "library" ],
+      "parent": "extrasounds",
+      "update_checker": false
+    }
+  }
 }
